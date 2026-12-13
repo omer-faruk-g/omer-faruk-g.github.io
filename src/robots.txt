@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://omer-faruk-g.github.io/sitemap.xml
