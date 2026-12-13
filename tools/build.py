@@ -63,6 +63,7 @@ def head(p):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- GOOGLE_ADSENSE_HEAD_SCRIPT -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6679301670173007" crossorigin="anonymous"></script>
 <title>{e["title_en"]}</title>
 <meta name="description" content="{e["desc_en"]}">{robots}
 <link rel="canonical" href="{url}">

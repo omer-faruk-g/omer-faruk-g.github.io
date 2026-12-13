@@ -1,3 +1,1 @@
-# ads.txt for omer-faruk-g.github.io (this file is served from the domain root, where ad networks look for it).
-# After AdSense approval, replace the comment line below with your own line from AdSense > Sites > ads.txt, e.g.
-# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+google.com, pub-6679301670173007, DIRECT, f08c47fec0942fa0

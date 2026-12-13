@@ -253,3 +253,4 @@ html.ads-preview .ad-side .ad-frame::after { height: 230px; }
   .project-featured { grid-template-columns: 1fr; }
 }
 .ad-article .ad-frame { max-width: 760px; margin: 0 auto; }
+html.ads-on .ad-slot.ad-empty { display: none; }
