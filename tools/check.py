@@ -7,6 +7,10 @@ import sys
 OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parent.parent / "_site"
 EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿️]")
 errors = []
+# AdSense publisher: every page loads the script, ads.txt authorizes it, config.js switches slots on.
+ADSENSE_PUB = "ca-pub-6679301670173007"
+ADSENSE_SRC = f"pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_PUB}"
+ADS_TXT_LINE = "google.com, pub-6679301670173007, DIRECT, f08c47fec0942fa0"
 pages = sorted(OUT.glob("*.html"))
 if len(pages) < 4:
     errors.append(f"expected at least 4 pages, found {len(pages)}")
@@ -18,6 +22,8 @@ for p in pages:
     head = s.split("</head>", 1)[0]
     if "<!-- GOOGLE_ADSENSE_HEAD_SCRIPT -->" not in head:
         errors.append(f"{p.name}: head placeholder missing")
+    if ADSENSE_SRC not in head:
+        errors.append(f"{p.name}: AdSense head script ({ADSENSE_PUB}) missing")
     for attr in ("data-title-tr", "data-desc-tr", "<title>", 'name="description"', 'rel="canonical"'):
         if attr not in head:
             errors.append(f"{p.name}: {attr} missing")
@@ -45,6 +51,11 @@ for needed in ("buymeacoffee.com/ohe1017fgb", "omer-faruk-g.github.io/Photon-Pul
 for f in ("robots.txt", "sitemap.xml", "ads.txt", ".nojekyll", "privacy.html", "contact.html"):
     if not (OUT / f).exists():
         errors.append(f"missing {f}")
+if (OUT / "ads.txt").exists() and ADS_TXT_LINE not in (OUT / "ads.txt").read_text(encoding="utf-8"):
+    errors.append("ads.txt: publisher line missing")
+cfg = OUT / "assets/js/config.js"
+if not cfg.exists() or not re.search(r"\bads:\s*true\b", cfg.read_text(encoding="utf-8")):
+    errors.append("assets/js/config.js: ads must be true")
 if errors:
     print("\n".join(errors))
     sys.exit(1)
